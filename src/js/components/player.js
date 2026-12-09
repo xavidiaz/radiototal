@@ -15,6 +15,8 @@
  *   setQueue(episodes, index, onAdvanceCb)    — set active playlist
  */
 
+import { createWaveform } from './waveform.js';
+
 let widget    = null;
 let isReady   = false;
 let isPlaying = false;
@@ -27,7 +29,10 @@ let onAdvanceCb   = null; // called by archive.js to highlight the new row
 /* ── DOM refs ── */
 let elBar, elShowLabel, elQueuePos, elTitle, elArtwork;
 let elPlayPause, elSkipNext, elSkipBack, elProgress, elTimeCurrent, elTimeTotal, elVolume;
+let elMute, elTip;
 let scIframe;
+let wave = null;       // waveform renderer (D-21)
+let volumeBeforeMute = 80;
 
 /* ── Continue-listening state ── */
 let currentPostId    = null;
@@ -77,16 +82,40 @@ function setIdle(idle) {
   if (elTitle)   elTitle.textContent = 'Välj ett avsnitt';
   if (elArtwork) elArtwork.hidden = true;
   resetProgress();
+  wave?.clear();
 }
 
 function setPlayState(playing) {
   isPlaying = playing;
-  if (!elPlayPause) return;
-  elPlayPause.querySelector('.play-icon').textContent = playing ? '⏸' : '▶';
-  elPlayPause.setAttribute('aria-label', playing ? 'Pausa' : 'Spela');
+  elBar?.classList.toggle('is-playing', playing); // icons + animation (D-21)
+  elPlayPause?.setAttribute('aria-label', playing ? 'Pausa' : 'Spela');
+}
+
+/** Progress in one place: range value (0–100) + waveform */
+function setProgress(fraction) {
+  if (elProgress) elProgress.value = String(fraction * 100);
+  wave?.setProgress(fraction);
+}
+
+/** Ask the widget for the current sound's waveform (D-21) */
+function loadWaveform() {
+  if (!wave) return;
+  wave.load(null); // flat line while loading
+  widget?.getCurrentSound((s) => wave.load(s?.waveform_url || null));
+}
+
+function updateMuteUI() {
+  if (!elMute || !elVolume) return;
+  const v = parseFloat(elVolume.value);
+  const muted = v === 0;
+  elMute.setAttribute('aria-pressed', String(muted));
+  elMute.setAttribute('aria-label', muted ? 'Slå på ljudet' : 'Stäng av ljudet');
+  elMute.dataset.level = muted ? '0' : v < 50 ? '1' : '2';
+  elVolume.style.setProperty('--vol', `${v}%`); // filled part of the slider
 }
 
 function resetProgress() {
+  wave?.setProgress(0);
   if (elProgress)    elProgress.value = '0';
   if (elTimeCurrent) elTimeCurrent.textContent = '0:00';
   if (elTimeTotal)   { elTimeTotal.textContent = '0:00'; elTimeTotal.dataset.dur = ''; }
@@ -150,6 +179,7 @@ function bindWidget() {
   widget.bind(SC.Widget.Events.READY, () => {
     isReady = true;
     refreshDuration(); // show total even when loaded paused (D-12 default)
+    loadWaveform();
     elBar?.classList.remove('is-loading');
     if (pendingResumeMs > 0) {
       const ms = pendingResumeMs;
@@ -159,7 +189,7 @@ function bindWidget() {
       // Update progress bar immediately without waiting for PLAY_PROGRESS
       widget.getDuration((durMs) => {
         if (durMs > 0 && elProgress && elTimeCurrent && elTimeTotal) {
-          elProgress.value = String((ms / durMs) * 100);
+          setProgress(ms / durMs);
           elTimeCurrent.textContent = formatTime(ms / 1000);
           const durS = Math.floor(durMs / 1000);
           elTimeTotal.textContent = formatTime(durS);
@@ -195,7 +225,7 @@ function bindWidget() {
     // *buffered* fraction and must not be used to derive duration.
     const posMs = e.currentPosition;
     const rel   = e.relativePosition;
-    if (rel >= 0) elProgress.value = String(rel * 100);
+    if (rel >= 0) setProgress(rel);
     elTimeCurrent.textContent = formatTime(posMs / 1000);
     if (!elTimeTotal.dataset.dur) refreshDuration();
     if (posMs - lastSaveMs > 5000) {
@@ -289,6 +319,7 @@ export function loadTrack(scUrl, title, imgSrc = '', postId = null, resumeMs = 0
 function _doLoad(scUrl, title, autoPlay = true) {
   const embedUrl = buildEmbedUrl(scUrl, autoPlay);
   if (scIframe) scIframe.dataset.scUrl = scUrl;
+  wave?.load(null); // don't show the previous track's waveform while loading
 
   if (widget && isReady) {
     elBar?.classList.add('is-loading');
@@ -300,6 +331,7 @@ function _doLoad(scUrl, title, autoPlay = true) {
       callback: () => {
         elBar?.classList.remove('is-loading');
         refreshDuration();
+        loadWaveform();
         if (pendingResumeMs > 0) {
           const ms = pendingResumeMs;
           pendingResumeMs = 0;
@@ -307,7 +339,7 @@ function _doLoad(scUrl, title, autoPlay = true) {
           if (!pendingAutoPlay) seekPausePending = true;
           widget.getDuration((durMs) => {
             if (durMs > 0 && elProgress && elTimeCurrent && elTimeTotal) {
-              elProgress.value = String((ms / durMs) * 100);
+              setProgress(ms / durMs);
               elTimeCurrent.textContent = formatTime(ms / 1000);
               const durS = Math.floor(durMs / 1000);
               elTimeTotal.textContent = formatTime(durS);
@@ -340,8 +372,12 @@ export function initPlayer() {
   elVolume      = document.querySelector('.player-volume');
   scIframe      = document.getElementById('sc-widget');
   elArtwork     = document.querySelector('.player-artwork');
+  elMute        = document.querySelector('.player-mute');
+  elTip         = document.querySelector('.player-wave-tip');
+  const canvas  = document.querySelector('.player-wave');
 
   if (!elBar) return;
+  if (canvas?.getContext) wave = createWaveform(canvas);
   if (elVolume)   elVolume.value   = '80';
   if (elSkipNext) elSkipNext.disabled = true;
   if (elQueuePos) elQueuePos.hidden   = true;
@@ -366,13 +402,42 @@ export function initPlayer() {
     if (!widget || !isReady) return;
     const dur = parseFloat(elTimeTotal?.dataset.dur ?? '0');
     if (dur <= 0) return;
-    widget.seekTo((parseFloat(elProgress.value) / 100) * dur * 1000);
+    const fraction = parseFloat(elProgress.value) / 100;
+    wave?.setProgress(fraction);
+    widget.seekTo(fraction * dur * 1000);
   });
 
-  elVolume?.addEventListener('input', () => {
-    if (!widget || !isReady) return;
-    widget.setVolume(parseFloat(elVolume.value));
+  // Hover preview on the waveform: lighter bars + time tip (D-21)
+  elProgress?.addEventListener('pointermove', (e) => {
+    if (elProgress.disabled) return;
+    const r = elProgress.getBoundingClientRect();
+    const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    wave?.setHover(f);
+    const dur = parseFloat(elTimeTotal?.dataset.dur ?? '0');
+    if (elTip && dur > 0 && e.pointerType === 'mouse') {
+      elTip.textContent = formatTime(f * dur);
+      elTip.style.left = `${f * 100}%`;
+      elTip.hidden = false;
+    }
   });
+  elProgress?.addEventListener('pointerleave', () => {
+    wave?.setHover(null);
+    if (elTip) elTip.hidden = true;
+  });
+
+  const applyVolume = () => {
+    updateMuteUI();
+    if (widget && isReady) widget.setVolume(parseFloat(elVolume.value));
+  };
+  elVolume?.addEventListener('input', applyVolume);
+  elMute?.addEventListener('click', () => {
+    if (!elVolume) return;
+    const v = parseFloat(elVolume.value);
+    if (v > 0) { volumeBeforeMute = v; elVolume.value = '0'; }
+    else elVolume.value = String(volumeBeforeMute || 80);
+    applyVolume();
+  });
+  updateMuteUI();
 
   // D-10: bar is always visible; start idle so the ☰ playlist is reachable
   setIdle(true);

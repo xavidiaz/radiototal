@@ -8,6 +8,7 @@
  */
 
 import { fetchPageBySlug } from '../api.js';
+import { skeletonPage, markBusy } from '../components/skeleton.js';
 import { PAGES, WP_SITE, CONTACT_FORM_URL, CONTACT_EMAIL, findPage } from '../pages.js';
 
 /**
@@ -17,13 +18,15 @@ import { PAGES, WP_SITE, CONTACT_FORM_URL, CONTACT_EMAIL, findPage } from '../pa
 export async function render(container, { slug } = {}) {
   const meta = findPage(slug);
   document.title = `${meta?.label ?? 'Radio Totalnormal'} — Radio Totalnormal`;
-  container.innerHTML = `<div class="spinner-wrap" aria-live="polite" aria-label="Laddar…"><div class="spinner"></div></div>`;
+  container.innerHTML = skeletonPage();
+  markBusy(container, true);
 
   let page;
   try {
     page = await fetchPageBySlug(slug);
     if (!page) throw new Error('Sidan hittades inte');
   } catch (err) {
+    markBusy(container, false);
     container.innerHTML = `
       <div class="error-state">
         <span class="error-icon">📡</span>
@@ -35,6 +38,7 @@ export async function render(container, { slug } = {}) {
     return;
   }
 
+  markBusy(container, false);
   const article = document.createElement('article');
   article.className = 'wp-page';
   article.append(...cleanContent(page.content?.rendered || '').childNodes);

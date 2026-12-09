@@ -9,6 +9,7 @@ import { fetchPosts, fetchPostYears, PROGRAMME_QUERY } from '../api.js';
 import { getFeaturedImage, formatDate }      from './card.js';
 import { loadTrack, setQueue }               from './player.js';
 import { extractSoundCloudUrl }              from '../views/post.js';
+import { skeletonEpisodeRows, markBusy }    from './skeleton.js';
 
 const PER_PAGE         = 20;
 const PLACEHOLDER      = 'https://www.radiototalnormal.se/wp-content/uploads/2022/12/cropped-cropped-cropped-cropped-Radio-Totalnormal-Logga-1-e1766328846390.jpg.webp';
@@ -110,7 +111,11 @@ async function loadPage() {
   if (loading) return;
   loading = true;
   const seq = loadSeq;
-  loadMoreWrapEl.innerHTML = '<div class="spinner-wrap"><div class="spinner"></div></div>';
+  // Skeleton rows where the episodes will appear (FR-06, D-22)
+  loadMoreWrapEl.innerHTML = '';
+  clearSkeleton();
+  listEl.insertAdjacentHTML('beforeend', skeletonEpisodeRows(currentPage === 1 ? 6 : 3));
+  markBusy(listEl, true);
 
   let result;
   try {
@@ -123,6 +128,7 @@ async function loadPage() {
   } catch {
     if (seq !== loadSeq) return; // filter changed while loading
     loading = false;
+    clearSkeleton();
     // Failed page (D-09): offer a retry of the same page
     loadMoreWrapEl.innerHTML = '';
     const btn = document.createElement('button');
@@ -136,6 +142,7 @@ async function loadPage() {
 
   if (seq !== loadSeq) return; // filter changed while loading — discard
   loading = false;
+  clearSkeleton();
   loadMoreWrapEl.innerHTML = '';
   totalPages = result.totalPages;
 
@@ -161,6 +168,11 @@ async function loadPage() {
 
   watchSentinel();
   renderYearPills();
+}
+
+function clearSkeleton() {
+  listEl.querySelectorAll('.episode-row.is-skeleton').forEach((r) => r.remove());
+  markBusy(listEl, false);
 }
 
 /* ============================================================

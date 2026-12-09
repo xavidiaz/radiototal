@@ -10,6 +10,7 @@
 import { fetchPosts } from '../api.js';
 import { renderHero } from '../components/hero.js';
 import { renderNewsCard, skeletonCards } from '../components/card.js';
+import { skeletonHero, markBusy } from '../components/skeleton.js';
 import { loadTrack, getLastPlayed, clearLastPlayed } from '../components/player.js';
 
 const CATEGORY_NEWS    = 5;
@@ -22,7 +23,8 @@ export async function render(container) {
   const heroSection = document.createElement('section');
   heroSection.className = 'hero';
   heroSection.setAttribute('aria-label', 'Nästa sändning');
-  heroSection.innerHTML = `<div class="hero-inner"><div class="spinner-wrap"><div class="spinner"></div></div></div>`;
+  heroSection.innerHTML = skeletonHero(); // FR-06, D-22
+  markBusy(heroSection, true);
   container.appendChild(heroSection);
 
   // ── Continue listening (from localStorage) ─────────────────
@@ -69,23 +71,24 @@ export async function render(container) {
       <div class="section-header">
         <h2 class="section-title" id="nyheter-heading">Nyheter</h2>
       </div>
-      <div class="card-grid card-grid--news" id="news-grid" aria-live="polite" aria-label="Laddar nyheter…"></div>
+      <div class="card-grid card-grid--news" id="news-grid" aria-live="polite"></div>
     </div>`;
   container.appendChild(newsSection);
 
   // Show skeleton cards while loading (FR-06)
   const newsGrid = document.getElementById('news-grid');
-  if (newsGrid) newsGrid.appendChild(skeletonCards(6));
+  if (newsGrid) { newsGrid.appendChild(skeletonCards(6)); markBusy(newsGrid, true); }
 
   // Parallel fetch
   const [, newsResult] = await Promise.allSettled([
-    renderHero(heroSection),
+    renderHero(heroSection).finally(() => markBusy(heroSection, false)),
     fetchPosts({ category: CATEGORY_NEWS, perPage: 6, page: 1 }),
   ]);
 
   // ── News cards ─────────────────────────────────────────────
   if (newsGrid) {
     newsGrid.innerHTML = '';
+    markBusy(newsGrid, false);
     if (newsResult.status === 'fulfilled') {
       const { posts } = newsResult.value;
       if (posts.length === 0) {

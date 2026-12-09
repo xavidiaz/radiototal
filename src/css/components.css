@@ -323,6 +323,61 @@
   gap: var(--space-3);
 }
 
+
+/* ── Skeleton shapes per view (D-22) ── */
+span.skeleton { display: block; }
+.skeleton-line--sm     { height: 10px; }
+.skeleton-line--kicker { height: 10px; }
+.skeleton-line--lead   { height: 18px; }
+.skeleton-line--h2     { height: 22px; border-radius: var(--radius-sm); }
+.skeleton-line--h1     { height: 30px; border-radius: var(--radius-sm); }
+
+.sk-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.sk-stack--tight { gap: var(--space-2); }
+.sk-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.sk-card .skeleton { background-color: var(--skeleton-shine); }
+
+.sk-date-tile { width: 56px; height: 58px; flex-shrink: 0; border-radius: var(--radius-sm); }
+.sk-hero-art  { width: 280px; height: 280px; border-radius: var(--radius-lg); }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sk-hero-art { width: 200px; height: 200px; }
+}
+.sk-post-art  { width: 160px; height: 160px; border-radius: var(--radius-md); }
+.sk-play-row  { width: min(100%, 300px); height: 58px; margin-top: var(--space-4); border-radius: var(--radius-sm); }
+@media (max-width: 639px) {
+  .sk-post-art { width: 140px; height: 140px; }
+  .post-episode-info .skeleton { margin-inline: auto; }
+}
+
+.episode-row.is-skeleton { pointer-events: none; }
+.sk-thumb { width: 60px; height: 60px; border-radius: var(--radius-sm); }
+.sk-play  { width: 36px; height: 36px; border-radius: 50%; }
+
+/* Screen-reader-only text ("Laddar…") */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion: still placeholders, no shimmer */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
 /* ============================================================
    Loading spinner (for single-item loads)
    ============================================================ */

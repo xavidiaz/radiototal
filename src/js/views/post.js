@@ -14,6 +14,7 @@
 import { fetchPost } from '../api.js';
 import { getFeaturedImage, formatDate } from '../components/card.js';
 import { loadTrack } from '../components/player.js';
+import { skeletonPost, markBusy } from '../components/skeleton.js';
 
 const PLACEHOLDER = 'https://www.radiototalnormal.se/wp-content/uploads/2022/12/cropped-cropped-cropped-cropped-Radio-Totalnormal-Logga-1-e1766328846390.jpg.webp';
 
@@ -90,12 +91,14 @@ export async function render(container, { id } = {}) {
     return;
   }
 
-  container.innerHTML = `<div class="spinner-wrap"><div class="spinner"></div></div>`;
+  container.innerHTML = skeletonPost(); // FR-06, D-22
+  markBusy(container, true);
 
   let post;
   try {
     post = await fetchPost(id);
   } catch (err) {
+    markBusy(container, false);
     container.innerHTML = `
       <div class="error-state">
         <span class="error-icon">📡</span>
@@ -107,6 +110,7 @@ export async function render(container, { id } = {}) {
     return;
   }
 
+  markBusy(container, false);
   const scUrl        = extractSoundCloudUrl(post.content?.rendered || '');
   const title        = post.title?.rendered || 'Utan titel';
   const date         = formatDate(post.date);

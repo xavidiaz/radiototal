@@ -130,3 +130,23 @@
 2. The main menu (header and Meny dropdown) gets "Avsnitt" right after "Hem". It opens the playlist panel and isn't a route.
 **Rationale:** User feedback: without knowing the site, the archive behind ☰ is hard to find. Options 3 (hero call to action) and 4 (an archive page at `#/avsnitt`) are deferred.
 **Who approved:** User, 2026-12-09.
+
+## D-21 — Player redesign: icons, real waveform, playing animation (approved 2026-12-09)
+**Decision:**
+- **Icons:** inline SVG icons replace the emoji buttons (⏮ ▶ ⏸ ⏭ 🔊 ☰), which render differently per device. The rewind button shows "30". The speaker button toggles mute and its icon reflects the volume.
+- **Waveform:** the timeline shows the track's real waveform. The data comes from the `waveform_url` the SoundCloud widget reports (`getCurrentSound`): JSON from `wave.sndcdn.com` with ~1800 samples, fetchable cross-origin (checked 2026-12-09). The played part uses `--accent`; the rest is muted. Hovering previews the seek position and time. The range input stays on top, invisible, for keyboard, screen-reader and pointer seeking. If the waveform is missing or fails, a flat line is drawn; no invented waveform.
+- **Playing animation:** equalizer bars next to the show label and a soft pulse on the play button, only while playing. Both are disabled under `prefers-reduced-motion`.
+- **Layout:** one row from 1024 px (now playing · controls · waveform · volume/playlist). Two rows below that.
+**Rationale:** User request (2026-12-09): prettier buttons, a waveform behind the timeline, animation while playing, in the spirit of Mixcloud and SoundCloud (the general style, not a copy of either).
+**Amends D-19:** the volume slider is hidden below 640 px (was 480 px). On phones the controls row would otherwise squeeze the waveform to ~110 px.
+**Risk:** `wave.sndcdn.com` isn't a documented public API. It may change, in which case the flat-line fallback is shown.
+**Who approved:** User, 2026-12-09.
+
+## D-22 — Skeleton loading everywhere (approved 2026-12-09)
+**Decision:** Every load that currently shows a spinner shows a skeleton instead: grey placeholder blocks shaped like the content on its way, with a soft shimmer.
+- **Views:** a generic page skeleton while a view loads (router) and on info pages; a hero skeleton (date tile, title, text, artwork); an episode-page skeleton (artwork, title, meta, play row, show notes).
+- **Lists:** player playlist rows (first load, and the next page under infinite scroll); the home news cards keep their existing skeleton.
+- **Player:** the waveform area shimmers while its data loads.
+- **Accessibility:** skeletons are `aria-hidden`; the loading region gets `aria-busy="true"` and a visually hidden "Laddar…". Under `prefers-reduced-motion` the shimmer stops.
+**Rationale:** User request (2026-12-09). Skeletons keep the layout steady and show what's coming, which feels faster than a centred spinner.
+**Who approved:** User, 2026-12-09.

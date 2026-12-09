@@ -12,6 +12,7 @@
  */
 
 import { findPage } from './pages.js';
+import { skeletonPage, markBusy } from './components/skeleton.js';
 
 const DEFAULT_TITLE = document.title;
 
@@ -64,11 +65,9 @@ async function navigate() {
     }
   }
   if (viewPath !== 'views/page.js') document.title = DEFAULT_TITLE;
-  // Show a minimal loading state while the view module loads
-  container.innerHTML = `
-    <div class="spinner-wrap" aria-live="polite" aria-label="Laddar…">
-      <div class="spinner"></div>
-    </div>`;
+  // Skeleton while the view module loads (FR-06, D-22)
+  container.innerHTML = skeletonPage();
+  markBusy(container, true);
 
   try {
     if (!viewCache[viewPath]) {
@@ -77,9 +76,11 @@ async function navigate() {
     const mod = viewCache[viewPath];
     // Clear and render; each view is responsible for its own content
     container.innerHTML = '';
+    markBusy(container, false);
     await mod.render(container, params);
   } catch (err) {
     console.error('[router] view failed to load:', err);
+    markBusy(container, false);
     container.innerHTML = `
       <div class="error-state">
         <span class="error-icon">📡</span>

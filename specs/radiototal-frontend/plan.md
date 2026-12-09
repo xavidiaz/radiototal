@@ -25,6 +25,8 @@ src/
       page.js        ← WP info pages by slug (D-17)
     components/
       player.js      ← SC Widget API controller + UI
+      waveform.js    ← waveform fetch + canvas drawing (D-21)
+      skeleton.js    ← loading skeletons per view (D-22)
       card.js        ← reusable card renderer
       live-badge.js  ← header live badge + 60s poller (D-12)
       hero.js        ← next-programme hero (D-12, mocked data)
@@ -62,7 +64,7 @@ src/
 | US-03 | FR-02 | home.js, card.js | 6 news cards, excerpts truncated |
 | US-04 | FR-03 | post.js, player.js | Full post + player appears for SC posts |
 | US-05 | FR-02 | archive.js | Year groups, pagination, button hides on last page |
-| US-06 | FR-03 | player.js | Play/pause, seek, volume, persist across navigation |
+| US-06 | FR-03 | player.js, waveform.js | Play/pause, waveform seek, volume + mute, playing animation, persist across navigation (D-21) |
 | US-07 | — | app.js, variables.css | Toggle persists via localStorage, 200ms transition |
 | US-08 | — | layout.css | 320px: single col, no horizontal scroll |
 | EC-01–05 | FR-07 | api.js, player.js | Error states + fallbacks |

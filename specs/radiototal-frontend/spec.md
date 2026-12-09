@@ -41,7 +41,7 @@ Status: **Approved for implementation**
 - Acceptance: Archive page lists all Programmes (see Glossary, D-11), grouped by year (descending). Each entry shows title, date, and a play button. Paginated — 20 per page; the next page loads automatically when the end of the list scrolls into view (D-09). Loading stops after the last page; a failed page shows a "Försök igen" button. The archive is reachable from the main menu ("Avsnitt") and from a labelled player button ("Alla avsnitt", icon-only below 480 px) (D-20).
 
 **US-06 — Listen with custom audio player**
-- Acceptance: Sticky bottom bar with play/pause, progress bar (seekable), current time/duration, track title, volume control. Uses SoundCloud Widget API (`SC.Widget`) controlling a hidden iframe. Player bar is visible from first load and gives access to the playlist panel. On load it restores the last-played episode, otherwise it loads the newest Programme paused (D-12). Before an episode is loaded it shows the idle state ("Välj ett avsnitt", controls disabled) (D-10). There is no close button (D-19). Persists across in-app navigation.
+- Acceptance: Sticky bottom bar with play/pause, seekable timeline drawn as the track's real waveform (flat line when unavailable), current time/duration, track title, volume control with mute. Icons are SVG; an equalizer animation and play-button pulse show while playing, disabled under reduced motion (D-21). Uses SoundCloud Widget API (`SC.Widget`) controlling a hidden iframe. Player bar is visible from first load and gives access to the playlist panel. On load it restores the last-played episode, otherwise it loads the newest Programme paused (D-12). Before an episode is loaded it shows the idle state ("Välj ett avsnitt", controls disabled) (D-10). There is no close button (D-19). Persists across in-app navigation.
 
 **US-07 — Switch dark/light theme**
 - Acceptance: Toggle button in header. Dark theme by default. Preference saved to `localStorage`. Dark: near-black `#0e1014` background, light text. Light: off-white `#fafaf8` background, dark text (D-18). Transition: 200ms ease.
@@ -56,7 +56,7 @@ Status: **Approved for implementation**
 - **FR-03** The site SHALL extract SoundCloud embed URLs from post `content.rendered` by parsing `<iframe>` elements whose `src` matches `w.soundcloud.com/player`.
 - **FR-04** The site SHALL NOT require authentication to any API.
 - **FR-05** The site SHALL use client-side routing (hash-based: `#/`, `#/program`, `#/post/:id`, and info pages `#/om-oss`, `#/bok-film-tv`, `#/press-bilder`, `#/kontakta-oss` — D-17).
-- **FR-06** The site SHALL show a loading skeleton/spinner while API requests are pending.
+- **FR-06** The site SHALL show a loading skeleton shaped like the expected content while API requests are pending (no spinners); skeletons are hidden from assistive technology, the region is marked busy, and the shimmer stops under reduced motion (D-22).
 - **FR-07** The site SHALL show an error state ("Kunde inte ladda innehåll") if an API request fails, with a retry button.
 
 ## Edge cases

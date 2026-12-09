@@ -28,3 +28,5 @@
 | T-24 | Fresh visual style + WCAG AA contrast both themes (D-18) | Done | css/variables.css, css/layout.css, css/components.css, css/player.css | US-07, NFR-04 |
 | T-25 | Remove player close button (D-19) | Done | index.html, js/components/player.js, css/player.css | US-05 |
 | T-26 | Archive discoverability: labelled player button + "Avsnitt" menu item (D-20) | Done | index.html, js/app.js, css/player.css, css/components.css | US-05 |
+| T-27 | Player redesign: SVG icons, real waveform timeline, playing animation, mute (D-21) | Done | index.html, js/components/player.js, js/components/waveform.js, css/player.css | US-06 |
+| T-28 | Skeleton loading for views, hero, post, info pages, playlist, waveform (D-22) | Done | js/components/skeleton.js, js/router.js, js/views/home.js, js/views/post.js, js/views/page.js, js/components/playlist.js, css/components.css, css/player.css | FR-06 |

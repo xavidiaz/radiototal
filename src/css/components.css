@@ -764,6 +764,7 @@ a.live-badge:hover { background: var(--live-soft); }
    ≥1024px: inline links. <1024px: dropdown under the header.
    ============================================================ */
 .nav-link { white-space: nowrap; }
+button.nav-link { font: inherit; font-size: var(--size-sm); font-weight: var(--weight-medium); text-align: left; } /* "Avsnitt" opens the playlist (D-20) */
 
 .nav-toggle {
   display: none;
@@ -819,6 +820,7 @@ a.live-badge:hover { background: var(--live-soft); }
   .site-nav .nav-link {
     padding: var(--space-3) var(--space-2);
     font-size: var(--size-base);
+    width: 100%;
     border-bottom: 1px solid var(--border);
     border-radius: 0;
   }

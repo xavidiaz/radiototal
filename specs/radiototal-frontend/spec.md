@@ -38,7 +38,7 @@ Status: **Approved for implementation**
 - Acceptance: Shows title, date, featured image, full rendered content. If post contains SoundCloud embed, the custom audio player is rendered.
 
 **US-05 — Browse programme archive**
-- Acceptance: Archive page lists all Programmes (see Glossary, D-11), grouped by year (descending). Each entry shows title, date, and a play button. Paginated — 20 per page; the next page loads automatically when the end of the list scrolls into view (D-09). Loading stops after the last page; a failed page shows a "Försök igen" button.
+- Acceptance: Archive page lists all Programmes (see Glossary, D-11), grouped by year (descending). Each entry shows title, date, and a play button. Paginated — 20 per page; the next page loads automatically when the end of the list scrolls into view (D-09). Loading stops after the last page; a failed page shows a "Försök igen" button. The archive is reachable from the main menu ("Avsnitt") and from a labelled player button ("Alla avsnitt", icon-only below 480 px) (D-20).
 
 **US-06 — Listen with custom audio player**
 - Acceptance: Sticky bottom bar with play/pause, progress bar (seekable), current time/duration, track title, volume control. Uses SoundCloud Widget API (`SC.Widget`) controlling a hidden iframe. Player bar is visible from first load and gives access to the playlist panel. On load it restores the last-played episode, otherwise it loads the newest Programme paused (D-12). Before an episode is loaded it shows the idle state ("Välj ett avsnitt", controls disabled) (D-10). There is no close button (D-19). Persists across in-app navigation.

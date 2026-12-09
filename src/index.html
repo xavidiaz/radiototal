@@ -31,6 +31,7 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Huvudmeny">
         <a href="#/" class="nav-link">Hem</a>
+        <button type="button" class="nav-link" data-open-playlist aria-controls="playlist-panel">Avsnitt</button>
         <!-- info page links added by app.js from js/pages.js (D-17) -->
       </nav>
       <div class="header-live" id="header-live" aria-live="polite"></div>
@@ -85,7 +86,7 @@
           <span class="volume-icon">🔊</span>
           <input type="range" class="player-volume" min="0" max="100" value="80" aria-label="Volym">
         </div>
-        <button class="player-playlist-toggle" aria-label="Öppna spellista" aria-expanded="false">☰</button>
+        <button class="player-playlist-toggle" aria-label="Alla avsnitt" aria-expanded="false"><span class="player-playlist-toggle-icon" aria-hidden="true">☰</span><span class="player-playlist-toggle-text">Alla avsnitt</span></button>
       </div>
     </div>
   </div>

@@ -27,3 +27,4 @@
 | T-23 | Info pages from WP, header/footer nav, partner roles (D-17) | Done | js/pages.js, js/views/page.js, js/router.js, js/api.js, index.html, css/components.css, css/layout.css | US-13, US-14 |
 | T-24 | Fresh visual style + WCAG AA contrast both themes (D-18) | Done | css/variables.css, css/layout.css, css/components.css, css/player.css | US-07, NFR-04 |
 | T-25 | Remove player close button (D-19) | Done | index.html, js/components/player.js, css/player.css | US-05 |
+| T-26 | Archive discoverability: labelled player button + "Avsnitt" menu item (D-20) | Done | index.html, js/app.js, css/player.css, css/components.css | US-05 |

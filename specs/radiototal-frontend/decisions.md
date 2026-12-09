@@ -123,3 +123,10 @@
 **Rationale:** User request (screenshot 2026-12-09). Without ✕ the ☰ button wrapped to its own row on phones, so below 480px the volume slider is hidden (phones use hardware volume keys) and ☰ sits at the end of the controls row.
 **Supersedes:** D-10's "closing it returns to the idle state".
 **Who approved:** User, 2026-12-09.
+
+## D-20 — Make the episode archive easy to find (approved 2026-12-09)
+**Decision:** The playlist panel is the episode archive. Two more ways in:
+1. The player's ☰ button gets a visible label, "Alla avsnitt", from 480 px up. Below 480 px it stays icon-only, because the controls row is full (D-19); its accessible name is "Alla avsnitt" at every width.
+2. The main menu (header and Meny dropdown) gets "Avsnitt" right after "Hem". It opens the playlist panel and isn't a route.
+**Rationale:** User feedback: without knowing the site, the archive behind ☰ is hard to find. Options 3 (hero call to action) and 4 (an archive page at `#/avsnitt`) are deferred.
+**Who approved:** User, 2026-12-09.

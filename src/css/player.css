@@ -241,6 +241,8 @@
 @media (max-width: 479px) {
   .player-volume-wrap { display: none; }
   .player-playlist-toggle { margin-left: auto; }
+  .player-bar .player-playlist-toggle { width: 32px; padding: 0; } /* outlined circle, icon only */
+  .player-playlist-toggle-text { display: none; } /* icon only; aria-label keeps the name (D-20) */
 }
 
 /* ============================================================
@@ -334,16 +336,22 @@
 
 /* ☰ playlist toggle in player controls */
 .player-playlist-toggle {
-  font-size: 18px;
-  color: var(--text-secondary);
-  width: 32px; height: 32px;
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  height: 32px;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
   display: flex; align-items: center; justify-content: center;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   flex-shrink: 0;
   transition: color var(--transition), background-color var(--transition);
 }
-.player-playlist-toggle:hover         { color: var(--accent-text); }
-.player-playlist-toggle[aria-expanded="true"] { color: var(--accent-text); }
+.player-playlist-toggle-icon { font-size: 16px; line-height: 1; }
+.player-playlist-toggle:hover { color: var(--accent-text); border-color: currentColor; }
+.player-playlist-toggle[aria-expanded="true"] { color: var(--accent-text); border-color: currentColor; background: var(--accent-soft); }
 
 /* Idle state (D-10): bar visible before any track is chosen */
 .player-bar.is-idle .player-title { color: var(--text-secondary); }

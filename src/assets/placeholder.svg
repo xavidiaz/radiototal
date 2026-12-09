@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <rect width="500" height="500" fill="#15181e"/>
+  <circle cx="250" cy="200" r="80" fill="#222733" stroke="#262a33" stroke-width="2"/>
+  <!-- Radio wave arcs -->
+  <path d="M170 200 Q170 120 250 120 Q330 120 330 200" fill="none" stroke="#ff7d90" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <path d="M140 200 Q140 90 250 90 Q360 90 360 200" fill="none" stroke="#ff7d90" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <path d="M110 200 Q110 60 250 60 Q390 60 390 200" fill="none" stroke="#ff7d90" stroke-width="1.5" stroke-linecap="round" opacity="0.25"/>
+  <!-- Antenna dot -->
+  <circle cx="250" cy="200" r="8" fill="#ff7d90"/>
+  <!-- R letter -->
+  <text x="250" y="340" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="#f2f3f5" text-anchor="middle" opacity="0.9">R</text>
+  <text x="250" y="390" font-family="Georgia, serif" font-size="18" fill="#b6bac4" text-anchor="middle" letter-spacing="4">TOTALNORMAL</text>
+  <text x="250" y="420" font-family="Georgia, serif" font-size="14" fill="#ff7d90" text-anchor="middle" letter-spacing="2">101,1 MHz</text>
+</svg>

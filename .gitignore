@@ -1,0 +1,8 @@
+# Scratch data dumps from WP API investigation
+/p20*.json
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/

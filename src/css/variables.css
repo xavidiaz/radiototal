@@ -1,0 +1,113 @@
+/* ============================================================
+   Theme tokens — dark (default) and light  (D-18)
+   Every text colour is ≥ 4.5:1 on bg, surface, card and hover
+   surfaces of its theme (WCAG AA, NFR-04).
+   ============================================================ */
+
+/* Dark theme (default) — neutral near-black */
+[data-theme="dark"] {
+  --bg-primary:   #0e1014;
+  --bg-surface:   #15181e;
+  --bg-card:      #1b1f27;
+  --bg-card-hover:#222733;
+  --text-primary: #f2f3f5;
+  --text-secondary:#b6bac4;
+  --text-muted:   #8f95a1;
+  --accent:       #d7354f;              /* fills; white text 4.65:1 */
+  --accent-hover: #c02a43;
+  --accent-text:  #ff7d90;              /* red text on dark surfaces */
+  --accent-soft:  rgba(255, 125, 144, 0.12);
+  --live-green:   #3ddc84;
+  --live-soft:    rgba(61, 220, 132, 0.12);
+  --demo-amber:   #f5b041;
+  --border:       #262a33;
+  --player-bg:    rgba(14, 16, 20, 0.86);
+  --header-bg:    rgba(14, 16, 20, 0.78);
+  --hero-gradient:
+    radial-gradient(60% 80% at 85% 20%, rgba(215, 53, 79, 0.22) 0%, transparent 60%),
+    radial-gradient(50% 70% at 10% 100%, rgba(80, 110, 255, 0.10) 0%, transparent 60%),
+    linear-gradient(180deg, #121419 0%, #0e1014 100%);
+  --skeleton-base:#1b1f27;
+  --skeleton-shine:#262a33;
+  --shadow:       0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-card:  0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Light theme — warm off-white */
+[data-theme="light"] {
+  --bg-primary:   #fafaf8;
+  --bg-surface:   #f1f1ed;
+  --bg-card:      #ffffff;
+  --bg-card-hover:#f6f6f2;
+  --text-primary: #16181d;
+  --text-secondary:#4b515c;
+  --text-muted:   #636974;
+  --accent:       #d7354f;
+  --accent-hover: #c02a43;
+  --accent-text:  #a81d34;
+  --accent-soft:  rgba(215, 53, 79, 0.09);
+  --live-green:   #0f7a3d;
+  --live-soft:    rgba(15, 122, 61, 0.10);
+  --demo-amber:   #8a5200;
+  --border:       #e4e4df;
+  --player-bg:    rgba(250, 250, 248, 0.88);
+  --header-bg:    rgba(250, 250, 248, 0.80);
+  --hero-gradient:
+    radial-gradient(60% 80% at 85% 15%, rgba(215, 53, 79, 0.12) 0%, transparent 60%),
+    radial-gradient(50% 70% at 10% 100%, rgba(80, 110, 255, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f6f6f2 100%);
+  --skeleton-base:#ebebe6;
+  --skeleton-shine:#f6f6f2;
+  --shadow:       0 12px 40px rgba(22, 24, 29, 0.10);
+  --shadow-card:  0 1px 2px rgba(22, 24, 29, 0.05), 0 8px 24px rgba(22, 24, 29, 0.06);
+}
+
+/* ============================================================
+   Transition (applied on html so all children inherit)
+   ============================================================ */
+html {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+:root {
+  --font-body:    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'Courier New', monospace;
+
+  --size-xs:  0.75rem;   /* 12px */
+  --size-sm:  0.875rem;  /* 14px */
+  --size-base:1rem;      /* 16px */
+  --size-lg:  1.125rem;  /* 18px */
+  --size-xl:  1.25rem;   /* 20px */
+  --size-2xl: 1.5rem;    /* 24px */
+  --size-3xl: 1.875rem;  /* 30px */
+  --size-4xl: 2.25rem;   /* 36px */
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold:   700;
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  22px;
+  --radius-full:9999px;
+
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --max-width: 1280px;
+  --player-height: 68px;
+  --header-height: 60px;
+
+  --transition: 200ms ease;
+}

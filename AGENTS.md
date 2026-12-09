@@ -38,6 +38,6 @@ If code and spec disagree, the spec leads unless `decisions.md` records a newer 
 Order: decision → spec → plan → tasks → code → tests → verification. Never implement a requirement that exists only in chat.
 
 ## Commands
-- Build: `<command>`
-- Full test suite: `<command>`
-- Run locally: `<command>`
+- Build: none. No build step; `src/` is served as-is (ES modules, plain CSS).
+- Full test suite: none yet. There are no automated tests; until there are, verify changes in a browser and record the evidence in `tasks.md`.
+- Run locally: `cd src && npx serve .` (or `bunx serve .`), then open the printed address. Do not open `index.html` from disk: ES modules need HTTP.
